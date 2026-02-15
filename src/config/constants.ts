@@ -9,6 +9,7 @@ export const SITE = {
 export const NAV_ITEMS = [
   { label: 'Inicio', href: '/' },
   { label: 'Características', href: '#features' },
+  { label: 'Testimonios', href: '#testimonios' },
   { label: 'Descargar', href: '/descargar' },
   { label: 'Privacidad', href: '/privacidad' },
 ];
