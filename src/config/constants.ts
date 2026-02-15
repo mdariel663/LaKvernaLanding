@@ -48,20 +48,20 @@ export const FEATURES = [
 
 export const SCREENSHOTS = [
   {
-    src: '/images/screenshot-home.webp',
+    src: '/screenshot-home.webp',
     alt: 'Pantalla principal de La Kverna',
     title: 'Home',
   },
   {
-    src: '/images/screenshot-chat.webp',
+    src: '/screenshot-chat.webp',
     alt: 'Chat en La Kverna',
     title: 'Chat',
   },
   {
-    src: '/images/screenshot-listing.webp',
+    src: '/screenshot-listing.webp',
     alt: 'Crear anuncio en La Kverna',
     title: 'Crear Anuncio',
-  },
+  }, 
 ];
 
 export const TESTIMONIALS = [
