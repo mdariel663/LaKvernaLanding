@@ -1,0 +1,44 @@
+---
+import Button from './Button.astro';
+---
+
+<section class="cta">
+  <div class="container cta__container">
+    <h2 class="cta__title">¿Listo para resolver?</h2>
+    <p class="cta__subtitle">Descarga La Kverna ahora y empieza a cuadrar fino.</p>
+    <Button href="/descargar" variant="secondary" size="lg">Descargar APK</Button>
+  </div>
+</section>
+
+<style>
+  .cta {
+    padding: 80px 0;
+    background: 
+      radial-gradient(ellipse at center, rgba(183, 28, 28, 0.2) 0%, transparent 70%);
+  }
+
+  .cta__container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .cta__title {
+    font-size: 40px;
+    color: var(--text-primary);
+  }
+
+  .cta__subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .cta__title {
+      font-size: 56px;
+    }
+  }
+</style>

@@ -1,0 +1,144 @@
+---
+import Button from './Button.astro';
+import { SITE } from '../config/constants';
+---
+
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="container hero__container">
+    <div class="hero__content">
+      <h1 class="hero__title">
+        {SITE.name} <span class="hero__title-accent">— {SITE.tagline}</span>
+      </h1>
+      <p class="hero__subtitle">{SITE.description}</p>
+      <div class="hero__cta">
+        <Button href="/descargar" variant="primary" size="lg">Descargar ahora</Button>
+        <Button href="#features" variant="outline" size="lg">Ver características</Button>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__phone">
+        <div class="hero__phone-screen">
+          <img src="https://placehold.co/280x560/1E1E1E/B71C1C?text=La+Kverna+App" alt="La Kverna App" />
+        </div>
+        <div class="hero__phone-frame"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--header-height);
+    overflow: hidden;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(183, 28, 28, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .hero__container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+    padding: 48px 0;
+  }
+
+  .hero__content {
+    text-align: center;
+  }
+
+  .hero__title {
+    font-size: 40px;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+  }
+
+  .hero__title-accent {
+    display: block;
+    color: var(--pirate-gold);
+    font-size: 32px;
+  }
+
+  .hero__subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto 32px;
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .hero__visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero__phone {
+    position: relative;
+    width: 280px;
+    height: 560px;
+  }
+
+  .hero__phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 40px;
+    overflow: hidden;
+    border: 3px solid var(--surface);
+    box-shadow: 
+      0 0 0 2px var(--pirate-gold),
+      0 25px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero__phone-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 768px) {
+    .hero__container {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .hero__content {
+      text-align: left;
+    }
+
+    .hero__title {
+      font-size: 56px;
+    }
+
+    .hero__title-accent {
+      font-size: 40px;
+    }
+
+    .hero__subtitle {
+      margin-left: 0;
+    }
+
+    .hero__cta {
+      flex-direction: row;
+    }
+  }
+</style>

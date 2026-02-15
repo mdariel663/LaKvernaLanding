@@ -1,0 +1,195 @@
+---
+import Button from './Button.astro';
+import { NAV_ITEMS, SITE } from '../config/constants';
+---
+
+<header class="header">
+  <div class="container header__container">
+    <a href="/" class="header__logo">
+      <svg class="header__logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+        <circle cx="18" cy="20" r="4" fill="currentColor"/>
+        <circle cx="30" cy="20" r="4" fill="currentColor"/>
+        <path d="M16 32c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24 6v4M18 8l2-2M30 8l-2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <rect x="26" y="16" width="4" height="6" rx="1" fill="currentColor" transform="rotate(15 26 16)"/>
+      </svg>
+      <span class="header__logo-text">{SITE.name}</span>
+    </a>
+
+    <nav class="header__nav">
+      <ul class="header__nav-list">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a href={item.href} class="header__nav-link">{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header__cta">
+      <Button href="/descargar" variant="primary" size="sm">Descargar APK</Button>
+    </div>
+
+    <button class="header__mobile-toggle" aria-label="Menú" id="mobile-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="header__mobile" id="mobile-menu">
+  <nav class="header__mobile-nav">
+    {NAV_ITEMS.map((item) => (
+      <a href={item.href} class="header__mobile-link">{item.label}</a>
+    ))}
+    <Button href="/descargar" variant="primary">Descargar APK</Button>
+  </nav>
+</div>
+
+<script>
+  const toggle = document.getElementById('mobile-toggle');
+  const menu = document.getElementById('mobile-menu');
+  
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('active');
+    toggle.classList.toggle('active');
+  });
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background: rgba(18, 18, 18, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--pirate-gold);
+  }
+
+  .header__logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header__logo-text {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .header__nav {
+    display: none;
+  }
+
+  .header__nav-list {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+  }
+
+  .header__nav-link {
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .header__nav-link:hover {
+    color: var(--pirate-gold);
+  }
+
+  .header__cta {
+    display: none;
+  }
+
+  .header__mobile-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 8px;
+  }
+
+  .header__mobile-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    transition: all 0.3s;
+  }
+
+  .header__mobile-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .header__mobile-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header__mobile-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  .header__mobile {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--background);
+    padding: 24px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 999;
+  }
+
+  .header__mobile.active {
+    transform: translateX(0);
+  }
+
+  .header__mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .header__mobile-link {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  @media (min-width: 768px) {
+    .header__nav {
+      display: block;
+    }
+
+    .header__cta {
+      display: block;
+    }
+
+    .header__mobile-toggle {
+      display: none;
+    }
+  }
+</style>

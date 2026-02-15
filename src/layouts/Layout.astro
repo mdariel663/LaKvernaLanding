@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'El marketplace cubano donde puedes ofrecer y encontrar de todo, con reputación y sin censura.' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} | La Kverna</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={`${title} | La Kverna`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="/images/og-image.webp" />
+  <meta property="og:url" content="https://lakverna.vercel.app" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+  <slot />
+</body>
+</html>

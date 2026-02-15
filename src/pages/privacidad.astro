@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Política de Privacidad">
+  <Header />
+  <main class="legal">
+    <div class="container">
+      <div class="legal__content">
+        <h1>Política de Privacidad</h1>
+        <p class="legal__date">Última actualización: Enero 2026</p>
+
+        <section>
+          <h2>1. Datos que recopilamos</h2>
+          <p>La Kverna utiliza Supabase como backend para almacenar datos de usuarios. Recopilamos:</p>
+          <ul>
+            <li>Información de perfil (nombre, número de teléfono)</li>
+            <li>Publicaciones y anuncios que creas</li>
+            <li>Mensajes enviados a través del chat</li>
+            <li>Calificaciones y reseñas</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>2. Cómo usamos tus datos</h2>
+          <p>Utilizamos tus datos para:</p>
+          <ul>
+            <li>Proveer el servicio de marketplace</li>
+            <li>Facilitar la comunicación entre compradores y vendedores</li>
+            <li>Mantener la reputación y seguridad de la plataforma</li>
+            <li>Mejorar nuestros servicios</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. No vendemos tus datos</h2>
+          <p>La Kverna no vende, comercia ni cede tus datos personales a terceros. Tus datos permanecen en nuestra infraestructura y son tuyos.</p>
+        </section>
+
+        <section>
+          <h2>4. Seguridad</h2>
+          <p>Implementamos medidas de seguridad razonables para proteger tus datos. Sin embargo, ninguna transmisión de datos por Internet es 100% segura.</p>
+        </section>
+
+        <section>
+          <h2>5. Contacto</h2>
+          <p>Si tienes preguntas sobre esta política, contacta a:</p>
+          <p><a href="mailto:contacto@lakverna.app">contacto@lakverna.app</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .legal {
+    padding-top: calc(var(--header-height) + 48px);
+    padding-bottom: 48px;
+    min-height: 100vh;
+  }
+
+  .legal__content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .legal h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  .legal__date {
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+  }
+
+  .legal section {
+    margin-bottom: 32px;
+  }
+
+  .legal h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: var(--pirate-gold);
+  }
+
+  .legal p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .legal ul {
+    list-style: none;
+    padding-left: 20px;
+  }
+
+  .legal li {
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .legal li::before {
+    content: "•";
+    color: var(--pirate-red);
+    position: absolute;
+    left: -16px;
+  }
+
+  .legal a {
+    color: var(--pirate-gold);
+    text-decoration: underline;
+  }
+
+  .legal a:hover {
+    color: var(--text-primary);
+  }
+</style>

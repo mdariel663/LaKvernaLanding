@@ -1,0 +1,18 @@
+:root {
+  --background: #121212;
+  --surface: #1E1E1E;
+  --pirate-red: #B71C1C;
+  --stealth-black: #0D0D0D;
+  --text-primary: #E0E0E0;
+  --text-secondary: #A0A0A0;
+  --pirate-gold: #D4AF37;
+  --input-bg: #2A2A2A;
+  --border-radius-card: 16px;
+  --border-radius-button: 8px;
+  
+  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Montserrat', sans-serif;
+  
+  --container-max: 1200px;
+  --header-height: 80px;
+}

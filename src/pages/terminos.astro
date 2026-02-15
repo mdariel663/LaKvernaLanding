@@ -1,0 +1,131 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Términos de Uso">
+  <Header />
+  <main class="legal">
+    <div class="container">
+      <div class="legal__content">
+        <h1>Términos de Uso</h1>
+        <p class="legal__date">Última actualización: Enero 2026</p>
+
+        <section>
+          <h2>1. Aceptación de términos</h2>
+          <p>Al usar La Kverna, aceptas estos términos. Si no estás de acuerdo, no utilices la aplicación.</p>
+        </section>
+
+        <section>
+          <h2>2. Responsabilidad del usuario</h2>
+          <p>Eres responsable de:</p>
+          <ul>
+            <li>El contenido que publicas</li>
+            <li>La veracidad de la información que proporcionas</li>
+            <li>Cualquier transacción que realices</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Contenido prohibido</h2>
+          <p>No está permitido publicar contenido que:</p>
+          <ul>
+            <li>Viola las leyes de Cuba o internacionales</li>
+            <li>Involucre bienes o servicios ilegales</li>
+            <li>Sea engañoso o fraudulento</li>
+            <li>Infrinja derechos de terceros</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. Moderación y suspensión</h2>
+          <p>La Kverna se reserva el derecho de:</p>
+          <ul>
+            <li>Eliminar contenido que violate estos términos</li>
+            <li>Suspender o bannear usuarios sin previo aviso</li>
+            <li>Modificar o discontinuar el servicio</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>5. Limitación de responsabilidad</h2>
+          <p>La Kverna no se hace responsable de transacciones entre usuarios. Usa la plataforma con precaución y verifica siempre a tu contraparte.</p>
+        </section>
+
+        <section>
+          <h2>6. Contacto</h2>
+          <p>Para preguntas sobre estos términos:</p>
+          <p><a href="mailto:contacto@lakverna.app">contacto@lakverna.app</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .legal {
+    padding-top: calc(var(--header-height) + 48px);
+    padding-bottom: 48px;
+    min-height: 100vh;
+  }
+
+  .legal__content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .legal h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  .legal__date {
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+  }
+
+  .legal section {
+    margin-bottom: 32px;
+  }
+
+  .legal h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: var(--pirate-gold);
+  }
+
+  .legal p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .legal ul {
+    list-style: none;
+    padding-left: 20px;
+  }
+
+  .legal li {
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .legal li::before {
+    content: "•";
+    color: var(--pirate-red);
+    position: absolute;
+    left: -16px;
+  }
+
+  .legal a {
+    color: var(--pirate-gold);
+    text-decoration: underline;
+  }
+
+  .legal a:hover {
+    color: var(--text-primary);
+  }
+</style>
