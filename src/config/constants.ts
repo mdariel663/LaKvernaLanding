@@ -81,7 +81,9 @@ export const TESTIMONIALS = [
 ];
 
 export const APPS = {
-  downloadUrl: '/download/la-kverna.apk',
+  downloadUrl: 'https://nniojcwftuvreonzmmna.supabase.co/storage/v1/object/public/updates/lakverna.apk',
   version: '1.0.0',
-  size: '25 MB',
+  size: '25 MB' ,
+  releaseNote: 'Primera versión de La Kverna - El marketplace cubano donde puedes ofrecer y encontrar de todo, con reputación y sin censura.'
+
 };
